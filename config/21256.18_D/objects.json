@@ -487,19 +487,31 @@
             "ntosrtl/exdsptch.c": "MISSING",
             "ntosrtl/checksum.c": "MISSING",
             "ntosrtl/error.c": "MISSING",
-            "ntosrtl/time.c": "MISSING",
+            "ntosrtl/time.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ntosrtl/debug.c": "MISSING",
             "ntosrtl/stktrace.c": "MISSING",
             "ntosrtl/critsect.c": "MISSING",
             "ntosrtl/getcalr.c": "MISSING",
             "ntosrtl/xcptmisc.c": "MISSING",
-            "ntosrtl/imagedir.c": "MISSING",
+            "ntosrtl/imagedir.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ntosrtl/chandler.c": "MISSING",
             "ntosrtl/debugstb.c": "MISSING",
             "ntosrtl/movemem.c": "MISSING",
-            "ntosrtl/resource.c": "MISSING",
+            "ntosrtl/resource.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ntosrtl/rtlprint.c": "MISSING",
-            "ntosrtl/byteswap.c": "MISSING"
+            "ntosrtl/byteswap.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            }
         }
     },
     "nuicam_d": {
