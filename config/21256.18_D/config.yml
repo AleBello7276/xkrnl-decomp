@@ -3,6 +3,84 @@ object: orig/21256.18_D/xboxkrnld.exe
 pdb: orig/21256.18_D/xboxkrnld.pdb
 symbols: config/21256.18_D/symbols.txt
 splits: config/21256.18_D/splits.txt
+add_relocations:
+# spinlock.s loads the address of the shared dispatcher lock.
+- source: .text:0x80094C90
+  type: ha
+  target: KeDispatcherLock
+- source: .text:0x80094C94
+  type: l
+  target: KeDispatcherLock
+- source: .text:0x80094D88
+  type: ha
+  target: KeDispatcherLock
+- source: .text:0x80094D8C
+  type: l
+  target: KeDispatcherLock
+- source: .text:0x80094E34
+  type: ha
+  target: KeDispatcherLock
+- source: .text:0x80094E38
+  type: l
+  target: KeDispatcherLock
+# Direct lis/ld loads of InterruptTime resolve to KeTimeStampBundle at 0x80240EE0.
+# NtQueryTimer
+- source: .text:0x8008A134
+  type: ha
+  target: KeTimeStampBundle
+- source: .text:0x8008A13C
+  type: l
+  target: KeTimeStampBundle
+# KeQueryInterruptTime
+- source: .text:0x80096AA8
+  type: ha
+  target: KeTimeStampBundle
+- source: .text:0x80096AAC
+  type: l
+  target: KeTimeStampBundle
+# KiComputeWaitInterval
+- source: .text:0x80097F74
+  type: ha
+  target: KeTimeStampBundle
+- source: .text:0x80097F80
+  type: l
+  target: KeTimeStampBundle
+# KeDelayExecutionThread
+- source: .text:0x800980B8
+  type: ha
+  target: KeTimeStampBundle
+- source: .text:0x800981D8
+  type: l
+  target: KeTimeStampBundle
+# KeWaitForMultipleObjects
+- source: .text:0x800982E0
+  type: ha
+  target: KeTimeStampBundle
+- source: .text:0x8009857C
+  type: l
+  target: KeTimeStampBundle
+# KeWaitForSingleObject
+- source: .text:0x800986C4
+  type: ha
+  target: KeTimeStampBundle
+- source: .text:0x800988A8
+  type: l
+  target: KeTimeStampBundle
+# KiInsertTimerTable
+- source: .text:0x8009EAA4
+  type: ha
+  target: KeTimeStampBundle
+- source: .text:0x8009EABC
+  type: l
+  target: KeTimeStampBundle
+# KiReinsertTreeTimer
+- source: .text:0x8009EBB0
+  type: ha
+  target: KeTimeStampBundle
+- source: .text:0x8009EBB4
+  type: l
+  target: KeTimeStampBundle
+
 quick_analysis: false
 detect_objects: true
 detect_strings: true
