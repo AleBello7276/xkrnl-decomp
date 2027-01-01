@@ -592,19 +592,34 @@
         "mw_version": "X360/16.00.11886.00",
         "cflags": "base",
         "objects": {
-            "ntosrtl/dmprint.c": "MISSING",
-            "ntosrtl/string.c": "MISSING",
-            "ntosrtl/assert.c": "MISSING",
+            "ntosrtl/dmprint.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ntosrtl/string.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ntosrtl/assert.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ntosrtl/exdsptch.c": "MISSING",
             "ntosrtl/checksum.c": "MISSING",
-            "ntosrtl/error.c": "MISSING",
+            "ntosrtl/error.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ntosrtl/time.c": {
                 "status": "Matching",
                 "mw_version": "X360/14.00.2110"
             },
-            "ntosrtl/debug.c": "MISSING",
+            "ntosrtl/debug.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ntosrtl/stktrace.c": "MISSING",
-            "ntosrtl/critsect.c": "MISSING",
+            "ntosrtl/critsect.s": "Matching",
             "ntosrtl/getcalr.c": "MISSING",
             "ntosrtl/xcptmisc.c": "MISSING",
             "ntosrtl/imagedir.c": {
@@ -612,7 +627,7 @@
                 "mw_version": "X360/14.00.2110"
             },
             "ntosrtl/chandler.c": "MISSING",
-            "ntosrtl/debugstb.c": "MISSING",
+            "ntosrtl/debugstb.s": "Matching",
             "ntosrtl/movemem.c": "MISSING",
             "ntosrtl/resource.c": {
                 "status": "Matching",
