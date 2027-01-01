@@ -2,7 +2,7 @@
 
 long _InterlockedOr(volatile long* Value, long Mask);
 
-void* __GPRGetReg(unsigned int);
+unsigned long long __GPRGetReg(unsigned int);
 void __GPRSetReg(unsigned int, unsigned long long);
 #define GetGPR(x) (uint64_t)__GPRGetReg(x)
 #define SetGPR(x, y) __GPRSetReg(x, y)
@@ -13,6 +13,7 @@ void __setr13(unsigned long long);
 #define SetR13(x) __setr13(x)
 #define GetKPCR ((KPCR*)GetR13())
 
+void __debugbreak(void);
 void __emit(unsigned int op);
 #define __eieio() __emit(0x7c0006ac)
 #define __sync() __emit(0x7C0004AC)
