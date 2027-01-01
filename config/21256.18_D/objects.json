@@ -239,13 +239,31 @@
         "mw_version": "X360/16.00.11886.00",
         "cflags": "base",
         "objects": {
-            "io_d/complete.c": "MISSING",
+            "io_d/complete.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "io_d/objsup.c": "MISSING",
-            "io_d/fsapi.c": "MISSING",
-            "io_d/iosubs.c": "MISSING",
-            "io_d/share.c": "MISSING",
-            "io_d/internal.c": "MISSING",
-            "io_d/fsrtl.c": "MISSING"
+            "io_d/fsapi.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "io_d/iosubs.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "io_d/share.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "io_d/internal.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "io_d/fsrtl.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            }
         }
     },
     "kd_d": {
@@ -538,15 +556,39 @@
         "mw_version": "X360/16.00.11886.00",
         "cflags": "base",
         "objects": {
-            "ob_d/obhandle.c": "MISSING",
-            "ob_d/obdir.c": "MISSING",
-            "ob_d/oblink.c": "MISSING",
-            "ob_d/obref.c": "MISSING",
-            "ob_d/obtable.c": "MISSING",
-            "ob_d/obmanage.c": "MISSING",
+            "ob_d/obhandle.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obdir.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/oblink.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obref.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obtable.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obmanage.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ob_d/obwait.c": "MISSING",
-            "ob_d/obcreate.c": "MISSING",
-            "ob_d/obthread.c": "MISSING"
+            "ob_d/obcreate.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obthread.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            }
         }
     },
     "odfx_d": {
