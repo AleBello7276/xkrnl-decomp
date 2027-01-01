@@ -1,5 +1,8 @@
 #pragma once
 
+unsigned short _byteswap_ushort(unsigned short Value);
+unsigned long _byteswap_ulong(unsigned long Value);
+
 long _InterlockedOr(volatile long* Value, long Mask);
 
 void* __GPRGetReg(unsigned int);
