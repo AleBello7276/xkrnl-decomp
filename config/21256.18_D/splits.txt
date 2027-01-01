@@ -5732,15 +5732,15 @@ libcntd/vsnwprnt.c:
 	.pdata      start:0x800700E0 end:0x800700E8
 	.text       start:0x8014D280 end:0x8014D368
 
-libcntd/crtgpr.c:
+libcntd/crtgpr.s:
 	.pdata      start:0x800700E8 end:0x800700F8
 	.text       start:0x8014D370 end:0x8014D420
 
-libcntd/crtfpr.c:
+libcntd/crtfpr.s:
 	.pdata      start:0x800700F8 end:0x80070108
 	.text       start:0x8014DA70 end:0x8014DB08
 
-libcntd/crtvmx.c:
+libcntd/crtvmx.s:
 	.pdata      start:0x80070108 end:0x80070118
 	.text       start:0x8014DB10 end:0x8014E040
 
