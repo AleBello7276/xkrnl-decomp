@@ -5,6 +5,7 @@
 //
 
 #include "init.h"
+#include "intrinsics.h"
 #include "ntstatus.h"
 #include "types.h"
 
@@ -22,15 +23,89 @@ typedef uint8_t KIRQL;
 
 #define KERNEL_BASE_ADDRESS (PVOID)0x80040000
 
+typedef struct _LIST_ENTRY {
+    struct _LIST_ENTRY* Flink;
+    struct _LIST_ENTRY* Blink;
+} LIST_ENTRY, *PLIST_ENTRY;
+
+struct _KDPC;
+typedef void (*PKDEFERRED_ROUTINE)(struct _KDPC* Dpc, void* DeferredContext, void* SystemArgument1,
+                                   void* SystemArgument2);
+
+typedef struct _KDPC {
+    USHORT Type;
+    UCHAR Inserted;
+    UCHAR Number;
+    LIST_ENTRY DpcListEntry;
+    PKDEFERRED_ROUTINE DeferredRoutine;
+    void* DeferredContext;
+    void* SystemArgument1;
+    void* SystemArgument2;
+} KDPC, *PKDPC;
+
+// Partial processor control block embedded at KPCR + 0x100.
+typedef struct _KPRCB {
+    struct _KTHREAD* CurrentThread;
+    struct _KTHREAD* NextThread;
+    struct _KTHREAD* IdleThread;
+    UCHAR Number;
+    UCHAR Reserved0D[3];
+    ULONG SetMember;
+    ULONG DpcTime;
+    ULONG InterruptTime;
+    UCHAR Reserved1C[8];
+    PVOID CurrentPacket[3];
+    volatile ULONG TargetSet;
+    void (*WorkerRoutine)(struct _KPRCB*, PVOID, PVOID, PVOID);
+    struct _KPRCB* volatile SignalDone;
+    volatile ULONG RequestSummary;
+    ULONG DpcInterruptRequested;
+    KSPIN_LOCK DpcLock;
+    LIST_ENTRY DpcListHead;
+    PVOID DpcRoutineActive;
+    KSPIN_LOCK PrcbLock;
+    struct _KTHREAD* IdleSchedule;
+    PLIST_ENTRY DeferredReadyListHead;
+    ULONG ReadySummary;
+    ULONG PriorityMask;
+    LIST_ENTRY DispatcherReadyListHead[32];
+    KDPC ThreadReaperDpc;
+    LIST_ENTRY ThreadReaperListHead;
+    KDPC SwitchProcessorDpc;
+} KPRCB, *PKPRCB;
+
 typedef struct _KPCR {
-    char paddd[24];
+    PVOID* TlsData;
+    UCHAR Reserved04[4];
+    UCHAR DispatchInterruptPending;
+    UCHAR ApcInterruptPending;
+    UCHAR Reserved0A[2];
+    UCHAR DpcProcessType;
+    BOOLEAN QuantumEnd;
+    UCHAR TimerRequest;
+    UCHAR Reserved0F;
+    struct _KTHREAD* FpuOwner;
+    struct _KTHREAD* VmxOwner;
     KIRQL m_currentIrql;
-    char pad[87];
+    BOOLEAN BackgroundScheduling;
+    BOOLEAN StartBackgroundScheduling;
+    BOOLEAN StopBackgroundScheduling;
+    ULONG TimerHand;
+    UCHAR Reserved20[0x48];
+    PVOID CurrentDpcRoutine;
+    UCHAR Reserved6C[4];
     uint32_t m_stackPtr;
-    char pad2[140];
-    uint32_t unk_0x100;
-    char pad3[8];
-    uint8_t m_ProcessorNum;
+    UCHAR Reserved74[12];
+    ULONG_PTR InterruptRoutine[32];  // +0x80
+    union {
+        KPRCB Prcb;
+        struct _KTHREAD* CurrentThread;
+        struct {
+            uint32_t unk_0x100;
+            char pad3[8];
+            uint8_t m_ProcessorNum;
+        };
+    };
 } KPCR;
 
 typedef struct _STRING {
@@ -54,26 +129,13 @@ typedef struct _MMADDRESS_NODE {
     struct _MMADDRESS_NODE* m_rightLeaf;
 } MMADDRESS_NODE;
 
-typedef struct _LIST_ENTRY {
-    struct _LIST_ENTRY* Flink;
-    struct _LIST_ENTRY* Blink;
-} LIST_ENTRY, *PLIST_ENTRY;
-
-struct _KDPC;
-typedef void (*PKDEFERRED_ROUTINE)(struct _KDPC* Dpc, void* DeferredContext, void* SystemArgument1,
-                                   void* SystemArgument2);
-
-typedef struct _KDPC {
-    SHORT Type;
-    uint8_t Number;
-    uint8_t Importance;
-    LIST_ENTRY DpcListEntry;
-    PKDEFERRED_ROUTINE DeferredRoutine;
-    void* DeferredContext;
-    void* SystemArgument1;
-    void* SystemArgument2;
-    PULONG_PTR Lock;
-} KDPC, *PKDPC;
+// twi 31, r0, 0x19. The intrinsic keeps leaf and tail-call optimizations enabled.
+#define ASSERT(Condition)                                                                                    \
+    do {                                                                                                     \
+        if (!(Condition)) {                                                                                  \
+            __emit(0x0FE00019);                                                                              \
+        }                                                                                                    \
+    } while (0)
 
 #define assert(expr)                                                                                         \
     if (!(expr)) {                                                                                           \
