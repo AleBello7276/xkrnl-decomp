@@ -1,25 +1,37 @@
 # `objects.json`
 
-This file contains the object configurations for your project. It is left blank for now - add objects you are decompiling here as needed.
+[`objects.json`](../config/21256.18_D/objects.json) groups kernel units by library.
+Each key in `objects` must match a split unit name exactly. For example,
+`ke_d/entry.s` resolves to `src/ke_d/entry.s` because the build adds `src/`.
+
+## Refresh after a split
+
+After Jeff writes `build/21256.18_D/config.json`, run `python gen_objects.py`
+from the project root. The script adds new units as `MISSING` and keeps existing
+library settings, object options and statuses. It leaves units absent from the
+new split in place so you can review removals manually.
+
+New units are grouped by their first directory, with top-level files in `_misc`.
+Pass `--include-gaps` to add generated gap-fill units. Use `--out` to write a
+separate file. The script reads existing settings from the selected output file.
 
 ## Format
 
 ```json
-    "main": {
-        "progress_category": "your-category",
+{
+    "ke_d": {
+        "progress_category": "main",
         "mw_version": "X360/16.00.11886.00",
         "cflags": "base",
         "objects": {
-            "path/to/file1.cpp": "MISSING",
-            "path/to/file2.cpp": "MISSING"
+            "ke_d/kernlini.c": "NonMatching",
+            "ke_d/entry.s": "Matching"
         }
     }
+}
 ```
 
-- `"main"` The type of objects being configured here. The example above is for `main`, but you can add others as you see fit for your project (`engine`, `xdk`, etc).
-- `"progress_category"` The category from `config.json` that this object type will count towards.
-- `"mw_version"` The X360 compiler version.
-- `"cflags"` The compiler flags to use for this object type.
-- `"objects"` The different objects that make up this object type.
-
-For additional reference on how this json should be formatted, feel free to use [the ongoing DC3 decomp's json](https://github.com/rjkiv/dc3-decomp/blob/main/config/373307D9/config.json) as an extra resource.
+The library selects a progress category and compiler flags from
+[`config.json`](../config/21256.18_D/config.json). The `mw_version` field selects
+the Xbox 360 compiler version. Each object can specify a status string or an
+object with a `status` field and overrides such as `extra_cflags`.

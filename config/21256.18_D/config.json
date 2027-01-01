@@ -2,7 +2,7 @@
     "progress_categories": {
         "main": "kernel"
     },
-    "asflags": [],
+    "asflags": ["/Isrc"],
     "ldflags": [],
     "cflags": {
         "base": {
