@@ -5164,7 +5164,7 @@ ntosrtl/stktrace.c:
 	.pdata      start:0x8006C770 end:0x8006C778
 	.text       start:0x800B0B80 end:0x800B0CD8
 
-ntosrtl/critsect.c:
+ntosrtl/critsect.s:
 	.pdata      start:0x8006C7E0 end:0x8006C7F0
 	.text       start:0x800B2E40 end:0x800B31B4
 
@@ -6349,7 +6349,7 @@ ke_d/irql.c:
 ke_d/entry.s:
 	.text       start:0x8009ECF0 end:0x8009ED30
 
-ntosrtl/debugstb.c:
+ntosrtl/debugstb.s:
 	.text       start:0x800AF800 end:0x800AF868
 
 ntosrtl/movemem.c:

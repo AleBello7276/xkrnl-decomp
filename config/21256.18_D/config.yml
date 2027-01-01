@@ -10,3 +10,21 @@ write_asm: true
 symbols_known: false
 fill_gaps: false
 autosplit_pdb: false
+
+# The run table stores NTSTATUS values, counts and widths. Four status
+# values happen to overlap IopCloseFile's address range.
+block_relocations:
+- source: .rdata:0x80043ED0
+  end: .rdata:0x80044210
+# The secondary clock handler joins KiClockInterrupt's accounting code.
+- source: .text:0x8009CFD8
+# The IPI send and interrupt paths use local branches within ipi.s.
+- source: .text:0x8009E254 # KiIpiSendPacket -> KiRequestIpi
+- source: .text:0x8009E468 # KiIpiInterrupt -> KiIpiProcessPacket
+# ML resolves the jumps to the common bug check path within irql.s.
+- source: .text:0x8009AA64
+- source: .text:0x8009AAEC
+# ML resolves these two branches within critsect.s at assembly time.
+# Keep the original relative displacements to compare the instructions directly.
+- source: .text:0x800B2E98 # RtlEnterCriticalSection -> RtlpWaitCriticalSection
+- source: .text:0x800B30D8 # RtlLeaveCriticalSection -> RtlpUnWaitCriticalSection
