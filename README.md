@@ -8,17 +8,16 @@ Xbox 360 Kernel Decompilation
 [Discord Badge]: https://img.shields.io/discord/1330983764272091257?color=%237289DA&logo=discord&logoColor=%23FFFFFF 
 [discord]: https://discord.gg/sSxH9jFpqD
 
-A work-in-progress decompilation of The Xbox 360 Kernel.
+A work-in-progress decompilation of the Xbox 360 kernel.
 
-This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the kernel is required.
+The supported build is `21256.18_D` (kernel version `17489.0`). Supply your own
+copy of the kernel executable and its matching debug symbols. Both files stay
+local under `orig/21256.18_D/` and are ignored by Git.
 
-Supported versions:
-
-- `21256.18_D (xboxkrnld.exe)`: Kernel version: 17489.0
-
-The SHA1 hashes for the files are:
-- `a303e3404e8dd0b9e9defd38aa6c37e04eb19101` `xboxkrnld.exe` 
-- `625c54f4f273c66fd7a08e8b2ff7d1167983eeba` `xboxkrnld.pdb`
+| Original file | [Expected SHA-1](config/21256.18_D/orig.sha1) |
+| --- | --- |
+| `xboxkrnld.exe` | `a303e3404e8dd0b9e9defd38aa6c37e04eb19101` |
+| `xboxkrnld.pdb` | `625c54f4f273c66fd7a08e8b2ff7d1167983eeba` |
 
 Info
 --------
@@ -69,29 +68,32 @@ Linux
 Building
 ========
 
-- Clone the repository:
+1. Clone the repository and enter its directory.
 
-  ```sh
-  git clone https://github.com/AleBello7276/xkrnl-decomp.git
-  ```
+   ```sh
+   git clone https://github.com/AleBello7276/xkrnl-decomp.git
+   cd xkrnl-decomp
+   ```
 
-- Copy your game's disc image to `orig/21256.18_D`.
-  - Supported formats: ISO (GCM), RVZ, WIA, WBFS, CISO, NFS, GCZ, TGC
-  - After the initial build, the disc image can be deleted to save space.
+2. Copy `xboxkrnld.exe` and `xboxkrnld.pdb` into `orig/21256.18_D/`.
+   Check both files locally without downloading tools or writing build files.
 
-- Configure:
+   ```sh
+   python configure.py check
+   ```
 
-  ```sh
-  python configure.py
-  ```
+3. Generate the build files and run Ninja.
 
-  ~~To use a version other than `21256.18_D`, specify it with `--version`.~~ (not a thing currently)
+   ```sh
+   python configure.py
+   ninja
+   ```
 
-- Build:
-
-  ```sh
-  ninja
-  ```
+Ninja verifies both files before downloading Jeff and splitting the kernel.
+Keep both originals in place for future builds. The default build compiles
+the configured sources and reports progress. Kernel linking is currently
+disabled. See [Getting started](docs/getting_started.md) for troubleshooting
+and other build targets.
 
 Diffing
 =======
