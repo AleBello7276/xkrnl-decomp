@@ -281,44 +281,110 @@
         "objects": {
             "ke_d/quiesce.c": "MISSING",
             "ke_d/bugcheck.c": "MISSING",
-            "ke_d/miscc.c": "MISSING",
+            "ke_d/miscc.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/kernlini.c": "NonMatching",
             "ke_d/protstkc.c": "MISSING",
-            "ke_d/thredobj.c": "MISSING",
-            "ke_d/timerobj.c": "MISSING",
-            "ke_d/intobj.c": "MISSING",
+            "ke_d/thredobj.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/timerobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/intobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/exceptn.c": "MISSING",
             "ke_d/usermodec.c": "MISSING",
-            "ke_d/wait.c": "MISSING",
+            "ke_d/wait.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/flushc.c": "MISSING",
-            "ke_d/apcobj.c": "MISSING",
-            "ke_d/devquobj.c": "MISSING",
-            "ke_d/dpcobj.c": "MISSING",
-            "ke_d/eventobj.c": "MISSING",
-            "ke_d/mutntobj.c": "MISSING",
-            "ke_d/queueobj.c": "MISSING",
-            "ke_d/semphobj.c": "MISSING",
-            "ke_d/xipi.c": "MISSING",
-            "ke_d/procobj.c": "MISSING",
+            "ke_d/apcobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/devquobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/dpcobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/eventobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/mutntobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/queueobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/semphobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/xipi.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/procobj.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/ctxswap.c": "NonMatching",
-            "ke_d/yield.c": "MISSING",
+            "ke_d/yield.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/trap.c": "MISSING",
-            "ke_d/tls.c": "MISSING",
-            "ke_d/clockint.c": "MISSING",
-            "ke_d/thredsup.c": "MISSING",
-            "ke_d/waitsup.c": "MISSING",
-            "ke_d/thredini.c": "MISSING",
-            "ke_d/apcsup.c": "MISSING",
-            "ke_d/ipi.c": "MISSING",
-            "ke_d/dpcsup.c": "MISSING",
-            "ke_d/timersup.c": "MISSING",
+            "ke_d/tls.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/clockint.s": "Matching",
+            "ke_d/thredsup.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/waitsup.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/thredini.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/apcsup.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/ipi.s": "NonMatching",
+            "ke_d/dpcsup.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/timersup.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/protstka.c": "MISSING",
             "ke_d/profilerint.c": "MISSING",
-            "ke_d/spinlock.c": "MISSING",
+            "ke_d/spinlock.s": "Matching",
             "ke_d/miscasm.c": "MISSING",
             "ke_d/usermode.c": "MISSING",
-            "ke_d/flusha.c": "MISSING",
-            "ke_d/irql.c": "MISSING",
+            "ke_d/flusha.s": "Matching",
+            "ke_d/irql.s": "Matching",
             "ke_d/entry.s": "Matching",
             "ke_d/kernldat.c": "MISSING"
         }
