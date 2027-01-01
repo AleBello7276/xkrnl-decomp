@@ -10,6 +10,7 @@ void __GPRSetReg(unsigned int, unsigned long long);
 #define GetGPR(x) (uint64_t)__GPRGetReg(x)
 #define SetGPR(x, y) __GPRSetReg(x, y)
 
+unsigned int _CountLeadingZeros(unsigned long Value);
 unsigned int __getr13();
 void __setr13(unsigned long long);
 #define GetR13() __getr13()
