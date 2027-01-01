@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Union
 
+from tools.check_orig import check_orig
 from tools.project import (
     Object,
     ProgressCategory,
@@ -36,9 +37,9 @@ from tools.defines_common import (
 parser = argparse.ArgumentParser()
 parser.add_argument(
     "mode",
-    choices=["configure", "progress"],
+    choices=["configure", "check", "progress"],
     default="configure",
-    help="script mode (default: configure)",
+    help="generate build files (default), check original kernel files, or report progress",
     nargs="?",
 )
 parser.add_argument(
@@ -169,7 +170,13 @@ config_dir = Path("config") / config.version
 config_json_path = config_dir / "config.json"
 objects_path = config_dir / "objects.json"
 config.config_path = config_dir / "config.yml"
+config.orig_sha_path = config_dir / "orig.sha1"
 config.check_sha_path = config_dir / "build.sha1"
+if args.mode == "check":
+    check_orig(config.orig_sha_path)
+    print(f"Original files verified for {config.version}")
+    sys.exit(0)
+
 # Use for any additional files that should cause a re-configure when modified
 config.reconfig_deps = [
     config_json_path,

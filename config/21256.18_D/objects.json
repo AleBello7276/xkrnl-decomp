@@ -107,19 +107,43 @@
             "ex_d/etx.c": "MISSING",
             "ex_d/pool.c": "MISSING",
             "ex_d/config.c": "MISSING",
-            "ex_d/thread.c": "MISSING",
+            "ex_d/thread.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ex_d/debug.c": "MISSING",
-            "ex_d/event.c": "MISSING",
-            "ex_d/mutant.c": "MISSING",
-            "ex_d/semphore.c": "MISSING",
-            "ex_d/timer.c": "MISSING",
+            "ex_d/event.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ex_d/mutant.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ex_d/semphore.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ex_d/timer.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ex_d/update.c": "MISSING",
-            "ex_d/rwlock.c": "MISSING",
-            "ex_d/alarm.c": "MISSING",
+            "ex_d/rwlock.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ex_d/alarm.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ex_d/expansn.c": "MISSING",
             "ex_d/betafeat.c": "MISSING",
             "ex_d/titlterm.c": "MISSING",
-            "ex_d/systime.c": "MISSING",
+            "ex_d/systime.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ex_d/intrlock.c": "MISSING"
         }
     },
@@ -177,7 +201,10 @@
         "objects": {
             "halx_d/smmodule.c": "MISSING",
             "halx_d/halinit.c": "MISSING",
-            "halx_d/rtclock.c": "MISSING",
+            "halx_d/rtclock.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "halx_d/argonerr.c": "MISSING",
             "halx_d/gpio.c": "MISSING",
             "halx_d/pcispace.c": "MISSING",
@@ -239,13 +266,31 @@
         "mw_version": "X360/16.00.11886.00",
         "cflags": "base",
         "objects": {
-            "io_d/complete.c": "MISSING",
+            "io_d/complete.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "io_d/objsup.c": "MISSING",
-            "io_d/fsapi.c": "MISSING",
-            "io_d/iosubs.c": "MISSING",
-            "io_d/share.c": "MISSING",
-            "io_d/internal.c": "MISSING",
-            "io_d/fsrtl.c": "MISSING"
+            "io_d/fsapi.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "io_d/iosubs.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "io_d/share.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "io_d/internal.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "io_d/fsrtl.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            }
         }
     },
     "kd_d": {
@@ -281,44 +326,110 @@
         "objects": {
             "ke_d/quiesce.c": "MISSING",
             "ke_d/bugcheck.c": "MISSING",
-            "ke_d/miscc.c": "MISSING",
+            "ke_d/miscc.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/kernlini.c": "NonMatching",
             "ke_d/protstkc.c": "MISSING",
-            "ke_d/thredobj.c": "MISSING",
-            "ke_d/timerobj.c": "MISSING",
-            "ke_d/intobj.c": "MISSING",
+            "ke_d/thredobj.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/timerobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/intobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/exceptn.c": "MISSING",
             "ke_d/usermodec.c": "MISSING",
-            "ke_d/wait.c": "MISSING",
+            "ke_d/wait.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/flushc.c": "MISSING",
-            "ke_d/apcobj.c": "MISSING",
-            "ke_d/devquobj.c": "MISSING",
-            "ke_d/dpcobj.c": "MISSING",
-            "ke_d/eventobj.c": "MISSING",
-            "ke_d/mutntobj.c": "MISSING",
-            "ke_d/queueobj.c": "MISSING",
-            "ke_d/semphobj.c": "MISSING",
-            "ke_d/xipi.c": "MISSING",
-            "ke_d/procobj.c": "MISSING",
+            "ke_d/apcobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/devquobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/dpcobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/eventobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/mutntobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/queueobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/semphobj.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/xipi.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/procobj.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/ctxswap.c": "NonMatching",
-            "ke_d/yield.c": "MISSING",
+            "ke_d/yield.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/trap.c": "MISSING",
-            "ke_d/tls.c": "MISSING",
-            "ke_d/clockint.c": "MISSING",
-            "ke_d/thredsup.c": "MISSING",
-            "ke_d/waitsup.c": "MISSING",
-            "ke_d/thredini.c": "MISSING",
-            "ke_d/apcsup.c": "MISSING",
-            "ke_d/ipi.c": "MISSING",
-            "ke_d/dpcsup.c": "MISSING",
-            "ke_d/timersup.c": "MISSING",
+            "ke_d/tls.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/clockint.s": "Matching",
+            "ke_d/thredsup.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/waitsup.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/thredini.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/apcsup.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/ipi.s": "NonMatching",
+            "ke_d/dpcsup.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ke_d/timersup.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ke_d/protstka.c": "MISSING",
             "ke_d/profilerint.c": "MISSING",
-            "ke_d/spinlock.c": "MISSING",
+            "ke_d/spinlock.s": "Matching",
             "ke_d/miscasm.c": "MISSING",
             "ke_d/usermode.c": "MISSING",
-            "ke_d/flusha.c": "MISSING",
-            "ke_d/irql.c": "MISSING",
+            "ke_d/flusha.s": "Matching",
+            "ke_d/irql.s": "Matching",
             "ke_d/entry.s": "Matching",
             "ke_d/kernldat.c": "MISSING"
         }
@@ -359,41 +470,41 @@
         "cflags": "base",
         "objects": {
             "libcntd/crt.c": "MISSING",
-            "libcntd/sprintf.c": "MISSING",
-            "libcntd/swprintf.c": "MISSING",
-            "libcntd/vsprintf.c": "MISSING",
-            "libcntd/vswprint.c": "MISSING",
-            "libcntd/output.c": "MISSING",
-            "libcntd/ctype.c": "MISSING",
+            "libcntd/sprintf.c": "Matching",
+            "libcntd/swprintf.c": "Matching",
+            "libcntd/vsprintf.c": "Matching",
+            "libcntd/vswprint.c": "Matching",
+            "libcntd/output.c": "NonMatching",
+            "libcntd/ctype.c": "Matching",
             "libcntd/cmiscdat.c": "MISSING",
-            "libcntd/mbtowc.c": "MISSING",
-            "libcntd/nlsdata1.c": "MISSING",
-            "libcntd/cvt.c": "MISSING",
-            "libcntd/isctype.c": "MISSING",
+            "libcntd/mbtowc.c": "Matching",
+            "libcntd/nlsdata1.c": "Matching",
+            "libcntd/cvt.c": "Matching",
+            "libcntd/isctype.c": "Matching",
             "libcntd/x10fout.c": "MISSING",
             "libcntd/constpow.c": "MISSING",
-            "libcntd/snprintf.c": "MISSING",
-            "libcntd/snwprint.c": "MISSING",
-            "libcntd/vsnprint.c": "MISSING",
-            "libcntd/vsnwprnt.c": "MISSING",
-            "libcntd/crtgpr.c": "MISSING",
-            "libcntd/crtfpr.c": "MISSING",
-            "libcntd/crtvmx.c": "MISSING",
+            "libcntd/snprintf.c": "Matching",
+            "libcntd/snwprint.c": "Matching",
+            "libcntd/vsnprint.c": "Matching",
+            "libcntd/vsnwprnt.c": "Matching",
+            "libcntd/crtgpr.s": "Matching",
+            "libcntd/crtfpr.s": "Matching",
+            "libcntd/crtvmx.s": "Matching",
             "libcntd/woutput.c": "MISSING",
-            "libcntd/tolower.c": "MISSING",
-            "libcntd/cfout.c": "MISSING",
+            "libcntd/tolower.c": "Matching",
+            "libcntd/cfout.c": "NonMatching",
             "libcntd/tenpow.c": "MISSING",
             "libcntd/memcpyp.c": "MISSING",
             "libcntd/memsetp.c": "MISSING",
-            "libcntd/strncpy.c": "MISSING",
+            "libcntd/strncpy.c": "Matching",
             "libcntd/strrchrp.c": "MISSING",
-            "libcntd/wcslen.c": "MISSING",
+            "libcntd/wcslen.c": "Matching",
             "libcntd/mdsstrncmp.c": "MISSING",
-            "libcntd/wctomb.c": "MISSING",
-            "libcntd/crt0fp.c": "MISSING",
-            "libcntd/_fptostr.c": "MISSING",
-            "libcntd/crt0.c": "MISSING",
-            "libcntd/mantold.c": "MISSING",
+            "libcntd/wctomb.c": "Matching",
+            "libcntd/crt0fp.c": "Matching",
+            "libcntd/_fptostr.c": "Matching",
+            "libcntd/crt0.c": "Matching",
+            "libcntd/mantold.c": "Matching",
             "libcntd/stricmpp.c": "MISSING",
             "libcntd/dllsupp.c": "MISSING"
         }
@@ -565,15 +676,39 @@
         "mw_version": "X360/16.00.11886.00",
         "cflags": "base",
         "objects": {
-            "ob_d/obhandle.c": "MISSING",
-            "ob_d/obdir.c": "MISSING",
-            "ob_d/oblink.c": "MISSING",
-            "ob_d/obref.c": "MISSING",
-            "ob_d/obtable.c": "MISSING",
-            "ob_d/obmanage.c": "MISSING",
+            "ob_d/obhandle.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obdir.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/oblink.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obref.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obtable.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obmanage.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ob_d/obwait.c": "MISSING",
-            "ob_d/obcreate.c": "MISSING",
-            "ob_d/obthread.c": "MISSING"
+            "ob_d/obcreate.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ob_d/obthread.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            }
         }
     },
     "odfx_d": {

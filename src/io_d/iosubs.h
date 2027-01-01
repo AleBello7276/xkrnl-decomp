@@ -1,10 +1,7 @@
 #pragma once
 
-#include "sata_d/sata.h"
 #include <types.h>
 
-/* */
-void IoCompleteRequest(SATA_REQUEST* pRequest, DWORD Priority);
-
-/* */
-void IoReleaseCancelSpinLock();
+// Shared with callers that describe requests using private driver structures.
+void IoCompleteRequest(PVOID Request, DWORD Priority);
+void IoReleaseCancelSpinLock(void);

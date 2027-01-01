@@ -158,6 +158,7 @@ class ProjectConfig:
         # Project config
         self.non_matching: bool = False
         self.build_rels: bool = True  # Build REL files
+        self.orig_sha_path: Optional[Path] = None  # Checksums of original inputs
         self.check_sha_path: Optional[Path] = None  # Path to version.sha1
         self.config_path: Optional[Path] = None  # Path to config.yml
         self.generate_map: bool = False  # Generate map file(s)
@@ -291,6 +292,27 @@ EXE = ".exe" if is_windows() else ""
 
 def file_is_asm(path: Path) -> bool:
     return path.suffix.lower() in (".s", ".asm")
+
+
+def masm_includes(source: Path, flags: List[str]) -> List[Path]:
+    """Find literal INCLUDE files for ML, which lacks cl's /showIncludes."""
+    include_dirs = [Path(f[2:]) for f in flags if f[:2].upper() == "/I" and f[2:]]
+    files = [source]
+    seen = {source}
+    for path in files:
+        for line in path.read_bytes().splitlines():
+            words = line.partition(b";")[0].split(None, 1)
+            if len(words) != 2 or words[0].lower() != b"include":
+                continue
+            name = os.fsdecode(words[1].strip().strip(b'"'))
+            for directory in (path.parent, *include_dirs):
+                dep = Path(os.path.normpath(directory / name))
+                if dep.is_file():
+                    if dep not in seen:
+                        files.append(dep)
+                        seen.add(dep)
+                    break
+    return files[1:]
 
 
 def file_is_c(path: Path) -> bool:
@@ -501,6 +523,25 @@ def generate_build_ninja(
             )
             cargo_rule_written = True
 
+    # Verify originals before fetching the splitter or processing any input.
+    orig_stamp = None
+    if config.orig_sha_path:
+        check_orig = config.tools_dir / "check_orig.py"
+        orig_stamp = build_path / "orig.ok"
+        n.rule(
+            name="check_orig",
+            command=f"$python {check_orig} $in --stamp $out",
+            description="CHECK $in",
+            depfile="$out.d",
+            deps="gcc",
+        )
+        n.build(
+            outputs=orig_stamp,
+            rule="check_orig",
+            inputs=config.orig_sha_path,
+            implicit=check_orig,
+        )
+
     if config.dtk_path is not None and config.dtk_path.is_file():
         dtk = config.dtk_path
     elif config.dtk_path is not None:
@@ -509,6 +550,7 @@ def generate_build_ninja(
         n.build(
             outputs=dtk,
             rule="cargo",
+            order_only=orig_stamp,
             inputs=config.dtk_path / "Cargo.toml",
             implicit=config.dtk_path / "Cargo.lock",
             variables={
@@ -521,6 +563,7 @@ def generate_build_ninja(
         n.build(
             outputs=dtk,
             rule="download_tool",
+            order_only=orig_stamp,
             implicit=download_tool,
             variables={
                 "tool": "dtk",
@@ -722,6 +765,7 @@ def generate_build_ninja(
     ml_exe = compiler_path / "ml.exe"
     masm_cmd = f"{wrapper_cmd}{ml_exe} $asflags /c /Fo$out $in"
     masm_implicit: List[Optional[Path]] = [compilers_implicit or ml_exe, wrapper_implicit]
+    masm_sources: Set[Path] = set()
 
     n.comment("MASM build (ml.exe)")
     n.rule(
@@ -911,7 +955,6 @@ def generate_build_ninja(
                 )
             n.newline()
 
-    link_outputs: List[Path] = []
     if build_config:
         link_steps: List[LinkStep] = []
         used_compiler_versions: Set[str] = set()
@@ -1016,7 +1059,11 @@ def generate_build_ninja(
 
             asflags = obj.options["asflags"] or []
             extra_asflags = obj.options["extra_asflags"] or []
-            asflags_str = make_flags_str(list(asflags) + list(extra_asflags))
+            flags = list(asflags) + list(extra_asflags)
+            asflags_str = make_flags_str(flags)
+            includes = masm_includes(src_path, flags)
+            # Rescan when a source or nested include changes its INCLUDE directives.
+            masm_sources.update([src_path, *includes])
 
             lib_name = obj.options["lib"]
             n.comment(f"{obj.name}: {lib_name} (linked {obj.completed})")
@@ -1025,7 +1072,7 @@ def generate_build_ninja(
                 rule="masm",
                 inputs=src_path,
                 variables={"asflags": asflags_str},
-                implicit=masm_implicit,
+                implicit=[*masm_implicit, *includes],
                 order_only="pre-compile",
             )
             n.newline()
@@ -1124,6 +1171,7 @@ def generate_build_ninja(
         # Link
         ###
         # TODO: add this functionality back when you have a few objs together you can work with (X360)
+        # link_outputs: List[Path] = []
         # for step in link_steps:
         #     step.write(n)
         #     link_outputs.append(step.output())
@@ -1410,7 +1458,7 @@ def generate_build_ninja(
         inputs=config.config_path,
         outputs=build_config_path,
         rule="split",
-        implicit=dtk,
+        implicit=[dtk, orig_stamp],
         variables={"out_dir": build_path},
     )
     n.newline()
@@ -1433,6 +1481,7 @@ def generate_build_ninja(
             configure_script,
             python_lib,
             python_lib_dir / "ninja_syntax.py",
+            *sorted(masm_sources),
             *(config.reconfig_deps or []),
         ],
     )
@@ -1443,12 +1492,11 @@ def generate_build_ninja(
     ###
     n.comment("Default rule")
     if build_config:
-        if config.non_matching:
-            n.default(link_outputs)
-        elif config.progress:
-            n.default("progress")
+        # Linking and final image verification are disabled on X360.
+        if config.non_matching or not config.progress:
+            n.default("all_source")
         else:
-            n.default(ok_path)
+            n.default("progress")
     else:
         n.default(build_config_path)
 

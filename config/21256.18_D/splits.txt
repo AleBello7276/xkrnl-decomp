@@ -5041,7 +5041,7 @@ ke_d/tls.c:
 	.text       start:0x8009CAC0 end:0x8009CC74
 	.text       start:0x8009CC78 end:0x8009CCB0
 
-ke_d/clockint.c:
+ke_d/clockint.s:
 	.pdata      start:0x8006C0E0 end:0x8006C0F0
 	.text       start:0x8009CE10 end:0x8009CFDC
 
@@ -5075,7 +5075,7 @@ ke_d/apcsup.c:
 	.text       start:0x8009DD30 end:0x8009E064
 	.text       start:0x8009E068 end:0x8009E17C
 
-ke_d/ipi.c:
+ke_d/ipi.s:
 	.pdata      start:0x8006C168 end:0x8006C170
 	.text       start:0x8009E180 end:0x8009E5EC
 
@@ -5732,15 +5732,15 @@ libcntd/vsnwprnt.c:
 	.pdata      start:0x800700E0 end:0x800700E8
 	.text       start:0x8014D280 end:0x8014D368
 
-libcntd/crtgpr.c:
+libcntd/crtgpr.s:
 	.pdata      start:0x800700E8 end:0x800700F8
 	.text       start:0x8014D370 end:0x8014D420
 
-libcntd/crtfpr.c:
+libcntd/crtfpr.s:
 	.pdata      start:0x800700F8 end:0x80070108
 	.text       start:0x8014DA70 end:0x8014DB08
 
-libcntd/crtvmx.c:
+libcntd/crtvmx.s:
 	.pdata      start:0x80070108 end:0x80070118
 	.text       start:0x8014DB10 end:0x8014E040
 
@@ -6331,7 +6331,7 @@ xboxkrnle.c:
 ex_d/intrlock.c:
 	.text       start:0x8008A5D0 end:0x8008A688
 
-ke_d/spinlock.c:
+ke_d/spinlock.s:
 	.text       start:0x80094C90 end:0x80094E98
 
 ke_d/miscasm.c:
@@ -6340,10 +6340,10 @@ ke_d/miscasm.c:
 ke_d/usermode.c:
 	.text       start:0x80098A80 end:0x80098CAC
 
-ke_d/flusha.c:
+ke_d/flusha.s:
 	.text       start:0x80098E60 end:0x80098F28
 
-ke_d/irql.c:
+ke_d/irql.s:
 	.text       start:0x8009AA50 end:0x8009AAF0
 
 ke_d/entry.s:

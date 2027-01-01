@@ -2,10 +2,9 @@
 """
 gen_objects.py - Generate objects.json from jeff's build/config.json
 
-Reads the split unit list produced by `jeff xex split` and emits a starter
-objects.json suitable for use with configure.py.  All units are set to
-"MISSING" (not yet decompiled).  Re-run whenever you re-split to pick up
-new units; existing "COMPLETE" entries are preserved.
+Reads the split unit list produced by `jeff xex split` and adds new units
+to objects.json with status "MISSING". Existing library settings and
+object configurations are preserved.
 
 Usage:
     python3 gen_objects.py [-v VERSION] [--build BUILD_DIR] [--out OBJECTS_JSON]
@@ -17,7 +16,6 @@ import argparse
 import json
 import re
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 from tools.defines_common import DEFAULT_VERSION, VERSIONS
@@ -26,12 +24,6 @@ from tools.defines_common import DEFAULT_VERSION, VERSIONS
 def is_gap_fill(name: str) -> bool:
     """Return True for auto-generated gap-fill units (not from PDB)."""
     return re.match(r"^auto_\d{2}_[0-9A-Fa-f]{8}_", name) is not None
-
-
-def unit_to_src_path(obj_name: str) -> str:
-    """Convert 'ke_d/trap.obj' -> 'src/ke_d/trap.cpp'."""
-    path = Path(obj_name)
-    return str(Path("src") / path.with_suffix(".cpp"))
 
 
 def main() -> None:
@@ -60,70 +52,63 @@ def main() -> None:
     if not build_config.exists():
         sys.exit(f"ERROR: {build_config} not found. Run `jeff xex split` first.")
 
-    with open(build_config, encoding="utf-8") as f:
-        data = json.load(f)
+    try:
+        with open(build_config, encoding="utf-8") as f:
+            data = json.load(f)
+    except json.JSONDecodeError as exc:
+        sys.exit(f"ERROR: Invalid JSON in {build_config}: {exc}")
 
-    units: list[dict] = data.get("units", [])
+    units = data.get("units") if isinstance(data, dict) else None
+    if not isinstance(units, list) or not units:
+        sys.exit(f"ERROR: Expected a non-empty units list in {build_config}")
 
-    # Load existing objects.json to preserve any "COMPLETE" / custom statuses
     out_path = Path(args.out)
-    existing: dict = {}
+    libraries: dict = {}
     if out_path.exists():
         with open(out_path, encoding="utf-8") as f:
-            existing = json.load(f)
+            libraries = json.load(f)
 
-    # Collect existing object statuses so we don't overwrite progress
-    existing_statuses: dict[str, str] = {}
-    for lib_data in existing.values():
-        for src_path, status in lib_data.get("objects", {}).items():
-            if isinstance(status, str):
-                existing_statuses[src_path] = status
-            elif isinstance(status, dict):
-                existing_statuses[src_path] = status.get("status", "MISSING")
-
-    # Group named units by their top-level directory (= library name)
-    lib_objects: dict[str, list[str]] = defaultdict(list)
+    # The build looks up units by exact split name, even in custom libraries.
+    # Object.resolve adds the source directory when it constructs the file path.
+    existing = {name for lib in libraries.values() for name in lib["objects"]}
+    seen: set[str] = set()
     skipped_gaps = 0
-
-    for unit in units:
-        name: str = unit["name"]
+    added = 0
+    for index, unit in enumerate(units):
+        name = unit.get("name") if isinstance(unit, dict) else None
+        if not isinstance(name, str) or not name.strip():
+            sys.exit(f"ERROR: Invalid unit name at units[{index}] in {build_config}")
+        if name in seen:
+            sys.exit(f"ERROR: Duplicate unit {name} in {build_config}")
+        seen.add(name)
 
         if not args.include_gaps and is_gap_fill(name):
             skipped_gaps += 1
             continue
+        if name in existing:
+            continue
 
-        # Group by first path component
-        parts = name.split("/")
-        lib = parts[0] if len(parts) > 1 else "_misc"
-        # Strip .obj from lib name if it ended up there (e.g. "__Linker__.obj")
-        if lib.endswith(".obj"):
-            lib = "_misc"
+        lib = name.split("/", 1)[0] if "/" in name else "_misc"
+        if lib not in libraries:
+            libraries[lib] = {
+                "progress_category": args.progress_category,
+                "mw_version": args.mw_version,
+                "cflags": args.cflags_key,
+                "objects": {},
+            }
+        libraries[lib]["objects"][name] = "MISSING"
+        added += 1
 
-        lib_objects[lib].append(name)
+    if skipped_gaps == len(units):
+        sys.exit(f"ERROR: No named units in {build_config} after filtering gaps")
 
-    # Build output structure
-    result: dict = {}
-    for lib in sorted(lib_objects):
-        objects_dict: dict[str, str] = {}
-        for obj_name in lib_objects[lib]:
-            src = unit_to_src_path(obj_name)
-            # Preserve existing status
-            objects_dict[src] = existing_statuses.get(src, "MISSING")
+    if added:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(libraries.items())), f, indent=4)
+            f.write("\n")
 
-        result[lib] = {
-            "progress_category": args.progress_category,
-            "mw_version": args.mw_version,
-            "cflags": args.cflags_key,
-            "objects": objects_dict,
-        }
-
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(result, f, indent=4)
-        f.write("\n")
-
-    named_count = sum(len(v) for v in lib_objects.values())
-    print(f"Wrote {out_path}: {named_count} units in {len(result)} libraries")
+    print(f"{out_path}: {len(existing) + added} units in {len(libraries)} libraries ({added} new)")
     if skipped_gaps:
         print(f"  (skipped {skipped_gaps} auto-generated gap-fill units; use --include-gaps to include)")
 

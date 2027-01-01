@@ -145,7 +145,7 @@ void MiReorderTree(MMADDRESS_NODE* node, MMADDRESS_NODE** rootVad) {
     return;
 }
 
-MMVAD_TREE* MiGetVadTreeFromBaseAddress(PKPROCESS Process, ULONG_PTR Base, DWORD Size) {
+MMVAD_TREE* MiGetVadTreeFromBaseAddress(PMM_ADDRESS_SPACE Process, ULONG_PTR Base, DWORD Size) {
     MMVAD_TREE* Tree;
 
     if (Base >= Process->mTreeA.m_rangeStart && Base < Process->mTreeA.m_rangeEnd) {
