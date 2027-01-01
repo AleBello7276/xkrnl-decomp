@@ -20,8 +20,9 @@ typedef struct _MMVAD_TREE {
     uint32_t m_unk18;       // +0x18
 } MMVAD_TREE;
 
-typedef struct _KPROCESS {
+// The address-space descriptor extends beyond the 0x60-byte scheduler KPROCESS.
+typedef struct _MM_ADDRESS_SPACE {
     char m_pad0[0x70];
     MMVAD_TREE mTreeA;  // +0x70 (size 0x1C)
     MMVAD_TREE mTreeB;  // +0x8C
-} KPROCESS, *PKPROCESS;
+} MM_ADDRESS_SPACE, *PMM_ADDRESS_SPACE;
