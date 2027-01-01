@@ -107,19 +107,43 @@
             "ex_d/etx.c": "MISSING",
             "ex_d/pool.c": "MISSING",
             "ex_d/config.c": "MISSING",
-            "ex_d/thread.c": "MISSING",
+            "ex_d/thread.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ex_d/debug.c": "MISSING",
-            "ex_d/event.c": "MISSING",
-            "ex_d/mutant.c": "MISSING",
-            "ex_d/semphore.c": "MISSING",
-            "ex_d/timer.c": "MISSING",
+            "ex_d/event.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ex_d/mutant.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ex_d/semphore.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ex_d/timer.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ex_d/update.c": "MISSING",
-            "ex_d/rwlock.c": "MISSING",
-            "ex_d/alarm.c": "MISSING",
+            "ex_d/rwlock.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
+            "ex_d/alarm.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ex_d/expansn.c": "MISSING",
             "ex_d/betafeat.c": "MISSING",
             "ex_d/titlterm.c": "MISSING",
-            "ex_d/systime.c": "MISSING",
+            "ex_d/systime.c": {
+                "status": "Matching",
+                "mw_version": "X360/14.00.2110"
+            },
             "ex_d/intrlock.c": "MISSING"
         }
     },
@@ -177,7 +201,10 @@
         "objects": {
             "halx_d/smmodule.c": "MISSING",
             "halx_d/halinit.c": "MISSING",
-            "halx_d/rtclock.c": "MISSING",
+            "halx_d/rtclock.c": {
+                "status": "NonMatching",
+                "mw_version": "X360/14.00.2110"
+            },
             "halx_d/argonerr.c": "MISSING",
             "halx_d/gpio.c": "MISSING",
             "halx_d/pcispace.c": "MISSING",
